@@ -1,0 +1,9 @@
+[MESSAGES CONTROL]
+disable=import-error,no-member,no-name-in-module
+
+[FORMAT]
+max-line-length=120
+
+[TYPECHECK]
+ignored-modules=flask_login,flask_sqlalchemy,reportlab
+

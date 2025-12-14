@@ -1,0 +1,15 @@
+{
+  "include": [
+    "**/*.py"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "**/venv",
+    "**/.venv"
+  ],
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": false,
+  "pythonVersion": "3.14",
+  "typeCheckingMode": "basic"
+}
+

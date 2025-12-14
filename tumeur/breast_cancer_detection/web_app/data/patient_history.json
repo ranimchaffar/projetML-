@@ -1,0 +1,1097 @@
+{
+  "1": {
+    "patient_id": "1",
+    "created_at": "2025-12-11T02:47:07.871908",
+    "records": [
+      {
+        "patient_id": "1",
+        "timestamp": "2025-12-11T02:47:07.871859",
+        "date": "2025-12-11",
+        "patient_data": {
+          "patient_id": "1",
+          "age": 55,
+          "gender": 0,
+          "smoking": 7,
+          "alcohol_use": 5,
+          "obesity": 6,
+          "family_history": 0,
+          "diet_red_meat": 6,
+          "diet_salted_processed": 5,
+          "fruit_veg_intake": 4,
+          "physical_activity": 3,
+          "air_pollution": 5,
+          "occupational_hazards": 2,
+          "bmi": 28.5,
+          "brca_mutation": 0
+        },
+        "risk_assessment": {
+          "risk_score": 57.7,
+          "risk_level": "Moyen",
+          "risk_color": "orange",
+          "risk_percentage": 57.7,
+          "modifiable_factors": {
+            "smoking": {
+              "value": 7,
+              "normalized": 0.7,
+              "modifiable": true
+            },
+            "alcohol_use": {
+              "value": 5,
+              "normalized": 0.5,
+              "modifiable": true
+            },
+            "obesity": {
+              "value": 6,
+              "normalized": 0.6,
+              "modifiable": true
+            },
+            "diet_red_meat": {
+              "value": 6,
+              "normalized": 0.6,
+              "modifiable": true
+            },
+            "diet_salted_processed": {
+              "value": 5,
+              "normalized": 0.5,
+              "modifiable": true
+            },
+            "fruit_veg_intake": {
+              "value": 4,
+              "normalized": 0.6,
+              "modifiable": true
+            },
+            "physical_activity": {
+              "value": 3,
+              "normalized": 0.7,
+              "modifiable": true
+            }
+          },
+          "non_modifiable_factors": {
+            "age": {
+              "value": 55,
+              "normalized": 0.5,
+              "modifiable": false
+            },
+            "family_history": {
+              "value": 0,
+              "normalized": 0.0,
+              "modifiable": false
+            },
+            "air_pollution": {
+              "value": 5,
+              "normalized": 0.5,
+              "modifiable": false
+            },
+            "occupational_hazards": {
+              "value": 2,
+              "normalized": 0.2,
+              "modifiable": false
+            },
+            "brca_mutation": {
+              "value": 0,
+              "normalized": 0.0,
+              "modifiable": false
+            }
+          },
+          "factors_detail": {
+            "age": 0.5,
+            "smoking": 0.7,
+            "alcohol_use": 0.5,
+            "obesity": 0.6,
+            "family_history": 0.0,
+            "diet_red_meat": 0.6,
+            "diet_salted_processed": 0.5,
+            "fruit_veg_intake": 0.6,
+            "physical_activity": 0.7,
+            "air_pollution": 0.5,
+            "occupational_hazards": 0.2,
+            "bmi": 28.5,
+            "brca_mutation": 0
+          },
+          "top_risks": [
+            {
+              "factor": "smoking",
+              "contribution": 14.0,
+              "modifiable": true,
+              "value": 7
+            },
+            {
+              "factor": "age",
+              "contribution": 7.5,
+              "modifiable": false,
+              "value": 55
+            },
+            {
+              "factor": "obesity",
+              "contribution": 7.2,
+              "modifiable": true,
+              "value": 6
+            },
+            {
+              "factor": "physical_activity",
+              "contribution": 5.6,
+              "modifiable": true,
+              "value": 3
+            },
+            {
+              "factor": "alcohol_use",
+              "contribution": 5.0,
+              "modifiable": true,
+              "value": 5
+            }
+          ]
+        },
+        "recommendations": [
+          {
+            "id": "smoking_cessation",
+            "type": "lifestyle",
+            "category": "tabagisme",
+            "priority": "high",
+            "title": "Arrêter le tabac",
+            "description": "Votre consommation de tabac (7/10) augmente significativement votre risque.",
+            "action": "Programme de sevrage tabagique",
+            "impact": "Réduction du risque de 20-40%",
+            "difficulty": "high",
+            "estimated_time": "3-6 mois",
+            "resources": [
+              "Consultation avec un tabacologue",
+              "Support en ligne pour arrêter",
+              "Groupes de soutien"
+            ],
+            "milestones": [
+              "Réduire de 50% en 1 mois",
+              "Arrêt complet en 3 mois",
+              "Maintenir l'abstinence 6 mois"
+            ],
+            "order": 1
+          },
+          {
+            "id": "increase_fruits_vegetables",
+            "type": "nutrition",
+            "category": "alimentation",
+            "priority": "high",
+            "title": "Augmenter la consommation de fruits et légumes",
+            "description": "Objectif: 5 portions par jour minimum (actuellement 4/10).",
+            "action": "Ajouter 2-3 portions par jour",
+            "impact": "Réduction du risque de 8-12%",
+            "difficulty": "low",
+            "estimated_time": "2-3 semaines",
+            "resources": [
+              "Guide des portions",
+              "Recettes simples et rapides",
+              "Liste de courses optimisée"
+            ],
+            "milestones": [
+              "Atteindre 3 portions/jour en 1 semaine",
+              "Atteindre 5 portions/jour en 2 semaines",
+              "Maintenir 5+ portions/jour"
+            ],
+            "order": 2
+          },
+          {
+            "id": "increase_physical_activity",
+            "type": "lifestyle",
+            "category": "activité",
+            "priority": "high",
+            "title": "Augmenter l'activité physique",
+            "description": "Objectif: 150 minutes d'activité modérée par semaine (actuellement 3/10).",
+            "action": "Programme d'exercice progressif",
+            "impact": "Réduction du risque de 15-20%",
+            "difficulty": "medium",
+            "estimated_time": "2-3 mois",
+            "resources": [
+              "Programme d'exercices adapté",
+              "Application de suivi",
+              "Coaching en ligne"
+            ],
+            "milestones": [
+              "30 minutes, 3x/semaine en 2 semaines",
+              "150 minutes/semaine en 1 mois",
+              "Maintenir routine régulière"
+            ],
+            "order": 3
+          },
+          {
+            "id": "alcohol_reduction",
+            "type": "lifestyle",
+            "category": "alcool",
+            "priority": "medium",
+            "title": "Réduire la consommation d'alcool",
+            "description": "Limiter à 1-2 verres par jour maximum (actuellement 5/10).",
+            "action": "Plan de réduction progressive",
+            "impact": "Réduction du risque de 5-10%",
+            "difficulty": "medium",
+            "estimated_time": "1-2 mois",
+            "resources": [
+              "Journal de consommation",
+              "Alternatives sans alcool",
+              "Support professionnel si nécessaire"
+            ],
+            "milestones": [
+              "Réduire de 30% en 2 semaines",
+              "Atteindre objectif en 1 mois",
+              "Maintenir consommation modérée"
+            ],
+            "order": 4
+          },
+          {
+            "id": "weight_management",
+            "type": "lifestyle",
+            "category": "poids",
+            "priority": "medium",
+            "title": "Gérer son poids",
+            "description": "Votre BMI (28.5) est au-dessus de la normale. Objectif: BMI 26.5",
+            "action": "Perdre du poids progressivement",
+            "impact": "Réduction du risque de 10-15%",
+            "difficulty": "high",
+            "estimated_time": "3-6 mois",
+            "resources": [
+              "Consultation nutritionniste",
+              "Programme d'exercice personnalisé",
+              "Suivi régulier du poids"
+            ],
+            "milestones": [
+              "Perdre 2-3 kg en 1 mois",
+              "Atteindre 50% de l'objectif en 3 mois",
+              "Maintenir le poids cible"
+            ],
+            "order": 5
+          },
+          {
+            "id": "reduce_red_meat",
+            "type": "nutrition",
+            "category": "alimentation",
+            "priority": "medium",
+            "title": "Réduire la consommation de viande rouge",
+            "description": "Limiter à moins de 500g par semaine (actuellement 6/10).",
+            "action": "Remplacer par poisson, volaille, légumineuses",
+            "impact": "Réduction du risque de 5-8%",
+            "difficulty": "low",
+            "estimated_time": "1 mois",
+            "resources": [
+              "Recettes alternatives",
+              "Guide des portions",
+              "Plan de repas hebdomadaire"
+            ],
+            "milestones": [
+              "Réduire de 50% en 2 semaines",
+              "Atteindre objectif en 1 mois",
+              "Maintenir nouvelle habitude"
+            ],
+            "order": 6
+          },
+          {
+            "id": "screening_schedule",
+            "type": "medical",
+            "category": "dépistage",
+            "priority": "medium",
+            "title": "Plan de dépistage personnalisé",
+            "description": "Dépistage recommandé: tous les 2 ans (prochain: dans 12 mois)",
+            "action": "Programmer tous les 2 ans",
+            "impact": "Détection précoce = meilleur pronostic",
+            "difficulty": "low",
+            "estimated_time": "1 semaine",
+            "resources": [
+              "Calendrier de dépistage",
+              "Centres de dépistage près de chez vous",
+              "Rappels automatiques"
+            ],
+            "milestones": [
+              "Rendez-vous pris",
+              "Examen effectué",
+              "Résultats reçus et discutés"
+            ],
+            "frequency": "tous les 2 ans",
+            "next_screening": "dans 12 mois",
+            "order": 7
+          }
+        ],
+        "action_plan_30d": {
+          "timeframe": "30_days",
+          "total_recommendations": 2,
+          "high_priority": 2,
+          "medium_priority": 0,
+          "low_priority": 0,
+          "recommendations": [
+            {
+              "id": "increase_fruits_vegetables",
+              "type": "nutrition",
+              "category": "alimentation",
+              "priority": "high",
+              "title": "Augmenter la consommation de fruits et légumes",
+              "description": "Objectif: 5 portions par jour minimum (actuellement 4/10).",
+              "action": "Ajouter 2-3 portions par jour",
+              "impact": "Réduction du risque de 8-12%",
+              "difficulty": "low",
+              "estimated_time": "2-3 semaines",
+              "resources": [
+                "Guide des portions",
+                "Recettes simples et rapides",
+                "Liste de courses optimisée"
+              ],
+              "milestones": [
+                "Atteindre 3 portions/jour en 1 semaine",
+                "Atteindre 5 portions/jour en 2 semaines",
+                "Maintenir 5+ portions/jour"
+              ],
+              "order": 2
+            },
+            {
+              "id": "increase_physical_activity",
+              "type": "lifestyle",
+              "category": "activité",
+              "priority": "high",
+              "title": "Augmenter l'activité physique",
+              "description": "Objectif: 150 minutes d'activité modérée par semaine (actuellement 3/10).",
+              "action": "Programme d'exercice progressif",
+              "impact": "Réduction du risque de 15-20%",
+              "difficulty": "medium",
+              "estimated_time": "2-3 mois",
+              "resources": [
+                "Programme d'exercices adapté",
+                "Application de suivi",
+                "Coaching en ligne"
+              ],
+              "milestones": [
+                "30 minutes, 3x/semaine en 2 semaines",
+                "150 minutes/semaine en 1 mois",
+                "Maintenir routine régulière"
+              ],
+              "order": 3
+            }
+          ],
+          "estimated_impact": "Réduction estimée du risque de 10% si toutes les recommandations sont suivies",
+          "success_criteria": [
+            "Augmenter la consommation de fruits et légumes: Atteindre 3 portions/jour en 1 semaine",
+            "Augmenter l'activité physique: 30 minutes, 3x/semaine en 2 semaines"
+          ]
+        },
+        "action_plan_90d": {
+          "timeframe": "90_days",
+          "total_recommendations": 7,
+          "high_priority": 3,
+          "medium_priority": 4,
+          "low_priority": 0,
+          "recommendations": [
+            {
+              "id": "smoking_cessation",
+              "type": "lifestyle",
+              "category": "tabagisme",
+              "priority": "high",
+              "title": "Arrêter le tabac",
+              "description": "Votre consommation de tabac (7/10) augmente significativement votre risque.",
+              "action": "Programme de sevrage tabagique",
+              "impact": "Réduction du risque de 20-40%",
+              "difficulty": "high",
+              "estimated_time": "3-6 mois",
+              "resources": [
+                "Consultation avec un tabacologue",
+                "Support en ligne pour arrêter",
+                "Groupes de soutien"
+              ],
+              "milestones": [
+                "Réduire de 50% en 1 mois",
+                "Arrêt complet en 3 mois",
+                "Maintenir l'abstinence 6 mois"
+              ],
+              "order": 1
+            },
+            {
+              "id": "increase_fruits_vegetables",
+              "type": "nutrition",
+              "category": "alimentation",
+              "priority": "high",
+              "title": "Augmenter la consommation de fruits et légumes",
+              "description": "Objectif: 5 portions par jour minimum (actuellement 4/10).",
+              "action": "Ajouter 2-3 portions par jour",
+              "impact": "Réduction du risque de 8-12%",
+              "difficulty": "low",
+              "estimated_time": "2-3 semaines",
+              "resources": [
+                "Guide des portions",
+                "Recettes simples et rapides",
+                "Liste de courses optimisée"
+              ],
+              "milestones": [
+                "Atteindre 3 portions/jour en 1 semaine",
+                "Atteindre 5 portions/jour en 2 semaines",
+                "Maintenir 5+ portions/jour"
+              ],
+              "order": 2
+            },
+            {
+              "id": "increase_physical_activity",
+              "type": "lifestyle",
+              "category": "activité",
+              "priority": "high",
+              "title": "Augmenter l'activité physique",
+              "description": "Objectif: 150 minutes d'activité modérée par semaine (actuellement 3/10).",
+              "action": "Programme d'exercice progressif",
+              "impact": "Réduction du risque de 15-20%",
+              "difficulty": "medium",
+              "estimated_time": "2-3 mois",
+              "resources": [
+                "Programme d'exercices adapté",
+                "Application de suivi",
+                "Coaching en ligne"
+              ],
+              "milestones": [
+                "30 minutes, 3x/semaine en 2 semaines",
+                "150 minutes/semaine en 1 mois",
+                "Maintenir routine régulière"
+              ],
+              "order": 3
+            },
+            {
+              "id": "alcohol_reduction",
+              "type": "lifestyle",
+              "category": "alcool",
+              "priority": "medium",
+              "title": "Réduire la consommation d'alcool",
+              "description": "Limiter à 1-2 verres par jour maximum (actuellement 5/10).",
+              "action": "Plan de réduction progressive",
+              "impact": "Réduction du risque de 5-10%",
+              "difficulty": "medium",
+              "estimated_time": "1-2 mois",
+              "resources": [
+                "Journal de consommation",
+                "Alternatives sans alcool",
+                "Support professionnel si nécessaire"
+              ],
+              "milestones": [
+                "Réduire de 30% en 2 semaines",
+                "Atteindre objectif en 1 mois",
+                "Maintenir consommation modérée"
+              ],
+              "order": 4
+            },
+            {
+              "id": "weight_management",
+              "type": "lifestyle",
+              "category": "poids",
+              "priority": "medium",
+              "title": "Gérer son poids",
+              "description": "Votre BMI (28.5) est au-dessus de la normale. Objectif: BMI 26.5",
+              "action": "Perdre du poids progressivement",
+              "impact": "Réduction du risque de 10-15%",
+              "difficulty": "high",
+              "estimated_time": "3-6 mois",
+              "resources": [
+                "Consultation nutritionniste",
+                "Programme d'exercice personnalisé",
+                "Suivi régulier du poids"
+              ],
+              "milestones": [
+                "Perdre 2-3 kg en 1 mois",
+                "Atteindre 50% de l'objectif en 3 mois",
+                "Maintenir le poids cible"
+              ],
+              "order": 5
+            },
+            {
+              "id": "reduce_red_meat",
+              "type": "nutrition",
+              "category": "alimentation",
+              "priority": "medium",
+              "title": "Réduire la consommation de viande rouge",
+              "description": "Limiter à moins de 500g par semaine (actuellement 6/10).",
+              "action": "Remplacer par poisson, volaille, légumineuses",
+              "impact": "Réduction du risque de 5-8%",
+              "difficulty": "low",
+              "estimated_time": "1 mois",
+              "resources": [
+                "Recettes alternatives",
+                "Guide des portions",
+                "Plan de repas hebdomadaire"
+              ],
+              "milestones": [
+                "Réduire de 50% en 2 semaines",
+                "Atteindre objectif en 1 mois",
+                "Maintenir nouvelle habitude"
+              ],
+              "order": 6
+            },
+            {
+              "id": "screening_schedule",
+              "type": "medical",
+              "category": "dépistage",
+              "priority": "medium",
+              "title": "Plan de dépistage personnalisé",
+              "description": "Dépistage recommandé: tous les 2 ans (prochain: dans 12 mois)",
+              "action": "Programmer tous les 2 ans",
+              "impact": "Détection précoce = meilleur pronostic",
+              "difficulty": "low",
+              "estimated_time": "1 semaine",
+              "resources": [
+                "Calendrier de dépistage",
+                "Centres de dépistage près de chez vous",
+                "Rappels automatiques"
+              ],
+              "milestones": [
+                "Rendez-vous pris",
+                "Examen effectué",
+                "Résultats reçus et discutés"
+              ],
+              "frequency": "tous les 2 ans",
+              "next_screening": "dans 12 mois",
+              "order": 7
+            }
+          ],
+          "estimated_impact": "Réduction estimée du risque de 35% si toutes les recommandations sont suivies",
+          "success_criteria": [
+            "Arrêter le tabac: Réduire de 50% en 1 mois",
+            "Augmenter la consommation de fruits et légumes: Atteindre 3 portions/jour en 1 semaine",
+            "Augmenter l'activité physique: 30 minutes, 3x/semaine en 2 semaines",
+            "Réduire la consommation d'alcool: Réduire de 30% en 2 semaines",
+            "Gérer son poids: Perdre 2-3 kg en 1 mois"
+          ]
+        }
+      },
+      {
+        "patient_id": "1",
+        "timestamp": "2025-12-11T22:41:47.468166",
+        "date": "2025-12-11",
+        "patient_data": {
+          "patient_id": "1",
+          "age": 55,
+          "gender": 0,
+          "smoking": 7,
+          "alcohol_use": 5,
+          "obesity": 6,
+          "family_history": 0,
+          "diet_red_meat": 6,
+          "diet_salted_processed": 5,
+          "fruit_veg_intake": 4,
+          "physical_activity": 3,
+          "air_pollution": 5,
+          "occupational_hazards": 2,
+          "bmi": 28.5,
+          "brca_mutation": 0
+        },
+        "risk_assessment": {
+          "risk_score": 57.7,
+          "risk_level": "Moyen",
+          "risk_color": "orange",
+          "risk_percentage": 57.7,
+          "modifiable_factors": {
+            "smoking": {
+              "value": 7,
+              "normalized": 0.7,
+              "modifiable": true
+            },
+            "alcohol_use": {
+              "value": 5,
+              "normalized": 0.5,
+              "modifiable": true
+            },
+            "obesity": {
+              "value": 6,
+              "normalized": 0.6,
+              "modifiable": true
+            },
+            "diet_red_meat": {
+              "value": 6,
+              "normalized": 0.6,
+              "modifiable": true
+            },
+            "diet_salted_processed": {
+              "value": 5,
+              "normalized": 0.5,
+              "modifiable": true
+            },
+            "fruit_veg_intake": {
+              "value": 4,
+              "normalized": 0.6,
+              "modifiable": true
+            },
+            "physical_activity": {
+              "value": 3,
+              "normalized": 0.7,
+              "modifiable": true
+            }
+          },
+          "non_modifiable_factors": {
+            "age": {
+              "value": 55,
+              "normalized": 0.5,
+              "modifiable": false
+            },
+            "family_history": {
+              "value": 0,
+              "normalized": 0.0,
+              "modifiable": false
+            },
+            "air_pollution": {
+              "value": 5,
+              "normalized": 0.5,
+              "modifiable": false
+            },
+            "occupational_hazards": {
+              "value": 2,
+              "normalized": 0.2,
+              "modifiable": false
+            },
+            "brca_mutation": {
+              "value": 0,
+              "normalized": 0.0,
+              "modifiable": false
+            }
+          },
+          "factors_detail": {
+            "age": 0.5,
+            "smoking": 0.7,
+            "alcohol_use": 0.5,
+            "obesity": 0.6,
+            "family_history": 0.0,
+            "diet_red_meat": 0.6,
+            "diet_salted_processed": 0.5,
+            "fruit_veg_intake": 0.6,
+            "physical_activity": 0.7,
+            "air_pollution": 0.5,
+            "occupational_hazards": 0.2,
+            "bmi": 28.5,
+            "brca_mutation": 0
+          },
+          "top_risks": [
+            {
+              "factor": "smoking",
+              "contribution": 14.0,
+              "modifiable": true,
+              "value": 7
+            },
+            {
+              "factor": "age",
+              "contribution": 7.5,
+              "modifiable": false,
+              "value": 55
+            },
+            {
+              "factor": "obesity",
+              "contribution": 7.2,
+              "modifiable": true,
+              "value": 6
+            },
+            {
+              "factor": "physical_activity",
+              "contribution": 5.6,
+              "modifiable": true,
+              "value": 3
+            },
+            {
+              "factor": "alcohol_use",
+              "contribution": 5.0,
+              "modifiable": true,
+              "value": 5
+            }
+          ]
+        },
+        "recommendations": [
+          {
+            "id": "smoking_cessation",
+            "type": "lifestyle",
+            "category": "tabagisme",
+            "priority": "high",
+            "title": "Arrêter le tabac",
+            "description": "Votre consommation de tabac (7/10) augmente significativement votre risque.",
+            "action": "Programme de sevrage tabagique",
+            "impact": "Réduction du risque de 20-40%",
+            "difficulty": "high",
+            "estimated_time": "3-6 mois",
+            "resources": [
+              "Consultation avec un tabacologue",
+              "Support en ligne pour arrêter",
+              "Groupes de soutien"
+            ],
+            "milestones": [
+              "Réduire de 50% en 1 mois",
+              "Arrêt complet en 3 mois",
+              "Maintenir l'abstinence 6 mois"
+            ],
+            "order": 1
+          },
+          {
+            "id": "increase_fruits_vegetables",
+            "type": "nutrition",
+            "category": "alimentation",
+            "priority": "high",
+            "title": "Augmenter la consommation de fruits et légumes",
+            "description": "Objectif: 5 portions par jour minimum (actuellement 4/10).",
+            "action": "Ajouter 2-3 portions par jour",
+            "impact": "Réduction du risque de 8-12%",
+            "difficulty": "low",
+            "estimated_time": "2-3 semaines",
+            "resources": [
+              "Guide des portions",
+              "Recettes simples et rapides",
+              "Liste de courses optimisée"
+            ],
+            "milestones": [
+              "Atteindre 3 portions/jour en 1 semaine",
+              "Atteindre 5 portions/jour en 2 semaines",
+              "Maintenir 5+ portions/jour"
+            ],
+            "order": 2
+          },
+          {
+            "id": "increase_physical_activity",
+            "type": "lifestyle",
+            "category": "activité",
+            "priority": "high",
+            "title": "Augmenter l'activité physique",
+            "description": "Objectif: 150 minutes d'activité modérée par semaine (actuellement 3/10).",
+            "action": "Programme d'exercice progressif",
+            "impact": "Réduction du risque de 15-20%",
+            "difficulty": "medium",
+            "estimated_time": "2-3 mois",
+            "resources": [
+              "Programme d'exercices adapté",
+              "Application de suivi",
+              "Coaching en ligne"
+            ],
+            "milestones": [
+              "30 minutes, 3x/semaine en 2 semaines",
+              "150 minutes/semaine en 1 mois",
+              "Maintenir routine régulière"
+            ],
+            "order": 3
+          },
+          {
+            "id": "alcohol_reduction",
+            "type": "lifestyle",
+            "category": "alcool",
+            "priority": "medium",
+            "title": "Réduire la consommation d'alcool",
+            "description": "Limiter à 1-2 verres par jour maximum (actuellement 5/10).",
+            "action": "Plan de réduction progressive",
+            "impact": "Réduction du risque de 5-10%",
+            "difficulty": "medium",
+            "estimated_time": "1-2 mois",
+            "resources": [
+              "Journal de consommation",
+              "Alternatives sans alcool",
+              "Support professionnel si nécessaire"
+            ],
+            "milestones": [
+              "Réduire de 30% en 2 semaines",
+              "Atteindre objectif en 1 mois",
+              "Maintenir consommation modérée"
+            ],
+            "order": 4
+          },
+          {
+            "id": "weight_management",
+            "type": "lifestyle",
+            "category": "poids",
+            "priority": "medium",
+            "title": "Gérer son poids",
+            "description": "Votre BMI (28.5) est au-dessus de la normale. Objectif: BMI 26.5",
+            "action": "Perdre du poids progressivement",
+            "impact": "Réduction du risque de 10-15%",
+            "difficulty": "high",
+            "estimated_time": "3-6 mois",
+            "resources": [
+              "Consultation nutritionniste",
+              "Programme d'exercice personnalisé",
+              "Suivi régulier du poids"
+            ],
+            "milestones": [
+              "Perdre 2-3 kg en 1 mois",
+              "Atteindre 50% de l'objectif en 3 mois",
+              "Maintenir le poids cible"
+            ],
+            "order": 5
+          },
+          {
+            "id": "reduce_red_meat",
+            "type": "nutrition",
+            "category": "alimentation",
+            "priority": "medium",
+            "title": "Réduire la consommation de viande rouge",
+            "description": "Limiter à moins de 500g par semaine (actuellement 6/10).",
+            "action": "Remplacer par poisson, volaille, légumineuses",
+            "impact": "Réduction du risque de 5-8%",
+            "difficulty": "low",
+            "estimated_time": "1 mois",
+            "resources": [
+              "Recettes alternatives",
+              "Guide des portions",
+              "Plan de repas hebdomadaire"
+            ],
+            "milestones": [
+              "Réduire de 50% en 2 semaines",
+              "Atteindre objectif en 1 mois",
+              "Maintenir nouvelle habitude"
+            ],
+            "order": 6
+          },
+          {
+            "id": "screening_schedule",
+            "type": "medical",
+            "category": "dépistage",
+            "priority": "medium",
+            "title": "Plan de dépistage personnalisé",
+            "description": "Dépistage recommandé: tous les 2 ans (prochain: dans 12 mois)",
+            "action": "Programmer tous les 2 ans",
+            "impact": "Détection précoce = meilleur pronostic",
+            "difficulty": "low",
+            "estimated_time": "1 semaine",
+            "resources": [
+              "Calendrier de dépistage",
+              "Centres de dépistage près de chez vous",
+              "Rappels automatiques"
+            ],
+            "milestones": [
+              "Rendez-vous pris",
+              "Examen effectué",
+              "Résultats reçus et discutés"
+            ],
+            "frequency": "tous les 2 ans",
+            "next_screening": "dans 12 mois",
+            "order": 7
+          }
+        ],
+        "action_plan_30d": {
+          "timeframe": "30_days",
+          "total_recommendations": 2,
+          "high_priority": 2,
+          "medium_priority": 0,
+          "low_priority": 0,
+          "recommendations": [
+            {
+              "id": "increase_fruits_vegetables",
+              "type": "nutrition",
+              "category": "alimentation",
+              "priority": "high",
+              "title": "Augmenter la consommation de fruits et légumes",
+              "description": "Objectif: 5 portions par jour minimum (actuellement 4/10).",
+              "action": "Ajouter 2-3 portions par jour",
+              "impact": "Réduction du risque de 8-12%",
+              "difficulty": "low",
+              "estimated_time": "2-3 semaines",
+              "resources": [
+                "Guide des portions",
+                "Recettes simples et rapides",
+                "Liste de courses optimisée"
+              ],
+              "milestones": [
+                "Atteindre 3 portions/jour en 1 semaine",
+                "Atteindre 5 portions/jour en 2 semaines",
+                "Maintenir 5+ portions/jour"
+              ],
+              "order": 2
+            },
+            {
+              "id": "increase_physical_activity",
+              "type": "lifestyle",
+              "category": "activité",
+              "priority": "high",
+              "title": "Augmenter l'activité physique",
+              "description": "Objectif: 150 minutes d'activité modérée par semaine (actuellement 3/10).",
+              "action": "Programme d'exercice progressif",
+              "impact": "Réduction du risque de 15-20%",
+              "difficulty": "medium",
+              "estimated_time": "2-3 mois",
+              "resources": [
+                "Programme d'exercices adapté",
+                "Application de suivi",
+                "Coaching en ligne"
+              ],
+              "milestones": [
+                "30 minutes, 3x/semaine en 2 semaines",
+                "150 minutes/semaine en 1 mois",
+                "Maintenir routine régulière"
+              ],
+              "order": 3
+            }
+          ],
+          "estimated_impact": "Réduction estimée du risque de 10% si toutes les recommandations sont suivies",
+          "success_criteria": [
+            "Augmenter la consommation de fruits et légumes: Atteindre 3 portions/jour en 1 semaine",
+            "Augmenter l'activité physique: 30 minutes, 3x/semaine en 2 semaines"
+          ]
+        },
+        "action_plan_90d": {
+          "timeframe": "90_days",
+          "total_recommendations": 7,
+          "high_priority": 3,
+          "medium_priority": 4,
+          "low_priority": 0,
+          "recommendations": [
+            {
+              "id": "smoking_cessation",
+              "type": "lifestyle",
+              "category": "tabagisme",
+              "priority": "high",
+              "title": "Arrêter le tabac",
+              "description": "Votre consommation de tabac (7/10) augmente significativement votre risque.",
+              "action": "Programme de sevrage tabagique",
+              "impact": "Réduction du risque de 20-40%",
+              "difficulty": "high",
+              "estimated_time": "3-6 mois",
+              "resources": [
+                "Consultation avec un tabacologue",
+                "Support en ligne pour arrêter",
+                "Groupes de soutien"
+              ],
+              "milestones": [
+                "Réduire de 50% en 1 mois",
+                "Arrêt complet en 3 mois",
+                "Maintenir l'abstinence 6 mois"
+              ],
+              "order": 1
+            },
+            {
+              "id": "increase_fruits_vegetables",
+              "type": "nutrition",
+              "category": "alimentation",
+              "priority": "high",
+              "title": "Augmenter la consommation de fruits et légumes",
+              "description": "Objectif: 5 portions par jour minimum (actuellement 4/10).",
+              "action": "Ajouter 2-3 portions par jour",
+              "impact": "Réduction du risque de 8-12%",
+              "difficulty": "low",
+              "estimated_time": "2-3 semaines",
+              "resources": [
+                "Guide des portions",
+                "Recettes simples et rapides",
+                "Liste de courses optimisée"
+              ],
+              "milestones": [
+                "Atteindre 3 portions/jour en 1 semaine",
+                "Atteindre 5 portions/jour en 2 semaines",
+                "Maintenir 5+ portions/jour"
+              ],
+              "order": 2
+            },
+            {
+              "id": "increase_physical_activity",
+              "type": "lifestyle",
+              "category": "activité",
+              "priority": "high",
+              "title": "Augmenter l'activité physique",
+              "description": "Objectif: 150 minutes d'activité modérée par semaine (actuellement 3/10).",
+              "action": "Programme d'exercice progressif",
+              "impact": "Réduction du risque de 15-20%",
+              "difficulty": "medium",
+              "estimated_time": "2-3 mois",
+              "resources": [
+                "Programme d'exercices adapté",
+                "Application de suivi",
+                "Coaching en ligne"
+              ],
+              "milestones": [
+                "30 minutes, 3x/semaine en 2 semaines",
+                "150 minutes/semaine en 1 mois",
+                "Maintenir routine régulière"
+              ],
+              "order": 3
+            },
+            {
+              "id": "alcohol_reduction",
+              "type": "lifestyle",
+              "category": "alcool",
+              "priority": "medium",
+              "title": "Réduire la consommation d'alcool",
+              "description": "Limiter à 1-2 verres par jour maximum (actuellement 5/10).",
+              "action": "Plan de réduction progressive",
+              "impact": "Réduction du risque de 5-10%",
+              "difficulty": "medium",
+              "estimated_time": "1-2 mois",
+              "resources": [
+                "Journal de consommation",
+                "Alternatives sans alcool",
+                "Support professionnel si nécessaire"
+              ],
+              "milestones": [
+                "Réduire de 30% en 2 semaines",
+                "Atteindre objectif en 1 mois",
+                "Maintenir consommation modérée"
+              ],
+              "order": 4
+            },
+            {
+              "id": "weight_management",
+              "type": "lifestyle",
+              "category": "poids",
+              "priority": "medium",
+              "title": "Gérer son poids",
+              "description": "Votre BMI (28.5) est au-dessus de la normale. Objectif: BMI 26.5",
+              "action": "Perdre du poids progressivement",
+              "impact": "Réduction du risque de 10-15%",
+              "difficulty": "high",
+              "estimated_time": "3-6 mois",
+              "resources": [
+                "Consultation nutritionniste",
+                "Programme d'exercice personnalisé",
+                "Suivi régulier du poids"
+              ],
+              "milestones": [
+                "Perdre 2-3 kg en 1 mois",
+                "Atteindre 50% de l'objectif en 3 mois",
+                "Maintenir le poids cible"
+              ],
+              "order": 5
+            },
+            {
+              "id": "reduce_red_meat",
+              "type": "nutrition",
+              "category": "alimentation",
+              "priority": "medium",
+              "title": "Réduire la consommation de viande rouge",
+              "description": "Limiter à moins de 500g par semaine (actuellement 6/10).",
+              "action": "Remplacer par poisson, volaille, légumineuses",
+              "impact": "Réduction du risque de 5-8%",
+              "difficulty": "low",
+              "estimated_time": "1 mois",
+              "resources": [
+                "Recettes alternatives",
+                "Guide des portions",
+                "Plan de repas hebdomadaire"
+              ],
+              "milestones": [
+                "Réduire de 50% en 2 semaines",
+                "Atteindre objectif en 1 mois",
+                "Maintenir nouvelle habitude"
+              ],
+              "order": 6
+            },
+            {
+              "id": "screening_schedule",
+              "type": "medical",
+              "category": "dépistage",
+              "priority": "medium",
+              "title": "Plan de dépistage personnalisé",
+              "description": "Dépistage recommandé: tous les 2 ans (prochain: dans 12 mois)",
+              "action": "Programmer tous les 2 ans",
+              "impact": "Détection précoce = meilleur pronostic",
+              "difficulty": "low",
+              "estimated_time": "1 semaine",
+              "resources": [
+                "Calendrier de dépistage",
+                "Centres de dépistage près de chez vous",
+                "Rappels automatiques"
+              ],
+              "milestones": [
+                "Rendez-vous pris",
+                "Examen effectué",
+                "Résultats reçus et discutés"
+              ],
+              "frequency": "tous les 2 ans",
+              "next_screening": "dans 12 mois",
+              "order": 7
+            }
+          ],
+          "estimated_impact": "Réduction estimée du risque de 35% si toutes les recommandations sont suivies",
+          "success_criteria": [
+            "Arrêter le tabac: Réduire de 50% en 1 mois",
+            "Augmenter la consommation de fruits et légumes: Atteindre 3 portions/jour en 1 semaine",
+            "Augmenter l'activité physique: 30 minutes, 3x/semaine en 2 semaines",
+            "Réduire la consommation d'alcool: Réduire de 30% en 2 semaines",
+            "Gérer son poids: Perdre 2-3 kg en 1 mois"
+          ]
+        }
+      }
+    ],
+    "updated_at": "2025-12-11T22:41:47.468199"
+  }
+}

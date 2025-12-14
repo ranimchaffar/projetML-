@@ -1,0 +1,7 @@
+Modèle,Notre Accuracy,Article Accuracy,Différence,Performance
+linear_regression,96.49%,96.09%,+0.40%,✔ Meilleur
+mlp,97.08%,99.04%,-1.96%,Légèrement inférieur
+nn_l1,97.08%,93.57%,+3.51%,✔ Meilleur
+nn_l2,96.49%,94.74%,+1.75%,✔ Meilleur
+softmax,98.83%,97.66%,+1.17%,✔ Meilleur
+svm,96.49%,96.09%,+0.40%,✔ Meilleur

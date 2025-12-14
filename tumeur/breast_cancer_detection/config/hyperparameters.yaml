@@ -1,0 +1,76 @@
+# Configuration des modèles selon l'article
+# Référence: Tableau 1 - Hyperparameter Settings
+
+data:
+  test_size: 0.2
+  random_state: 42
+  shuffle: True
+
+preprocessing:
+  normalization: 'standard'
+  target_encoding: 'label'
+
+# Modèle Linear Regression (avec SGD)
+linear_regression:
+  batch_size: 128
+  epochs: 3000
+  learning_rate: 0.001
+  loss: 'squared_error'
+  penalty: 'l2'
+  alpha: 0.0001
+
+# Modèle MLP
+mlp:
+  batch_size: 128
+  hidden_layers: [500, 500, 500]
+  activation: 'relu'
+  solver: 'sgd'
+  epochs: 3000
+  learning_rate: 0.01
+  early_stopping: True
+  validation_fraction: 0.1
+  n_iter_no_change: 50
+
+# Nearest Neighbor - L1
+nn_l1:
+  n_neighbors: 5
+  metric: 'manhattan'
+  weights: 'distance'
+  algorithm: 'auto'
+
+# Nearest Neighbor - L2
+nn_l2:
+  n_neighbors: 5
+  metric: 'euclidean'
+  weights: 'distance'
+  algorithm: 'auto'
+
+# Softmax Regression
+softmax:
+  batch_size: 128
+  epochs: 3000
+  learning_rate: 0.001
+  loss: 'log_loss'
+  penalty: 'l2'
+  alpha: 0.0001
+
+# Support Vector Machine
+svm:
+  batch_size: 128
+  epochs: 3000
+  learning_rate: 0.001
+  C: 5.0
+  kernel: 'linear'
+  penalty: 'l2'
+
+evaluation:
+  cv_folds: 5
+  scoring: 'accuracy'
+  metrics: ['accuracy', 'precision', 'recall', 'f1']
+
+paths:
+  raw_data: 'data/raw/wdbc.csv'
+  processed_data: 'data/processed/'
+  models: 'models/saved_models/'
+  reports: 'reports/'
+  figures: 'reports/figures/'

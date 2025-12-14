@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Médical - OncoAssistant Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-stethoscope"></i>
+                <span>OncoAssistant Pro</span>
+            </div>
+            <div class="nav-links">
+                <a href="/"><i class="fas fa-home"></i> Accueil</a>
+                <a href="/doctor"><i class="fas fa-user-md"></i> Médecin</a>
+                <a href="/patient"><i class="fas fa-user-injured"></i> Patient</a>
+                <a href="/chatbot" class="active"><i class="fas fa-robot"></i> Chatbot</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="dashboard-header">
+            <h1><i class="fas fa-robot"></i> Assistant Médical IA</h1>
+            <p>Posez vos questions sur le dépistage, les symptômes et la prévention du cancer du sein</p>
+        </header>
+
+        <div class="chatbot-container">
+            <div class="chatbot-sidebar">
+                <h3><i class="fas fa-lightbulb"></i> Questions fréquentes</h3>
+                <div class="quick-questions">
+                    <button class="quick-btn" onclick="askQuestion('Comment fonctionne le modèle IA ?')">
+                        <i class="fas fa-robot"></i> Fonctionnement du modèle
+                    </button>
+                    <button class="quick-btn" onclick="askQuestion('Quelles sont les 30 caractéristiques analysées ?')">
+                        <i class="fas fa-microscope"></i> Les 30 features
+                    </button>
+                    <button class="quick-btn" onclick="askQuestion('Comment interpréter mes résultats ?')">
+                        <i class="fas fa-chart-bar"></i> Interpréter les résultats
+                    </button>
+                    <button class="quick-btn" onclick="askQuestion('Quels sont les symptômes du cancer du sein ?')">
+                        <i class="fas fa-stethoscope"></i> Symptômes
+                    </button>
+                    <button class="quick-btn" onclick="askQuestion('Comment prévenir le cancer du sein ?')">
+                        <i class="fas fa-shield-alt"></i> Prévention
+                    </button>
+                    <button class="quick-btn" onclick="askQuestion('Quels sont les facteurs de risque ?')">
+                        <i class="fas fa-exclamation-triangle"></i> Facteurs de risque
+                    </button>
+                    <button class="quick-btn" onclick="askQuestion('Qu\\'est-ce que la FNA ?')">
+                        <i class="fas fa-syringe"></i> Cytoponction (FNA)
+                    </button>
+                    <button class="quick-btn" onclick="askQuestion('Quels sont les traitements disponibles ?')">
+                        <i class="fas fa-pills"></i> Traitements
+                    </button>
+                </div>
+
+                <div class="risk-evaluator">
+                    <h3><i class="fas fa-calculator"></i> Évaluation rapide</h3>
+                    <form id="risk-form" class="risk-form">
+                        <div class="form-group">
+                            <label>Votre âge</label>
+                            <input type="number" id="risk-age" min="18" max="120" placeholder="Ex: 45">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="risk-family"> Antécédents familiaux
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="risk-previous"> Antécédents personnels
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-chart-line"></i> Évaluer mon risque
+                        </button>
+                    </form>
+                </div>
+
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #dee2e6;">
+                    <button class="quick-btn" onclick="clearChat()" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-trash"></i> Effacer la conversation
+                    </button>
+                </div>
+            </div>
+
+            <div class="chatbot-main">
+                <div class="chat-header">
+                    <div class="chat-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chat-info">
+                        <h3>OncoAssistant</h3>
+                        <p class="chat-status">
+                            <span class="status-dot"></span> En ligne - Prêt à vous aider
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                <p>👋 <strong>Bonjour ! Je suis OncoAssistant</strong>, votre assistant médical virtuel spécialisé dans le dépistage du cancer du sein.</p>
+                                <p>Je peux vous aider avec :</p>
+                                <ul>
+                                    <li>🔬 Comprendre vos résultats d'analyse</li>
+                                    <li>📊 Expliquer les 30 caractéristiques cellulaires</li>
+                                    <li>❓ Répondre à vos questions sur le cancer du sein</li>
+                                    <li>💡 Donner des conseils de prévention</li>
+                                </ul>
+                                <p>Comment puis-je vous aider aujourd'hui ?</p>
+                            </div>
+                            <p class="message-time">Maintenant</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Tapez votre question ici..." autocomplete="off">
+                        <button id="send-btn" class="send-btn" title="Envoyer">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="chat-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Cet assistant fournit des informations générales et ne remplace pas une consultation médicale professionnelle.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

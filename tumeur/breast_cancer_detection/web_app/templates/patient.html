@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Patient - OncoAssistant Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-stethoscope"></i>
+                <span>OncoAssistant Pro</span>
+            </div>
+            <div class="nav-links">
+                <a href="/"><i class="fas fa-home"></i> Accueil</a>
+                <a href="/doctor"><i class="fas fa-user-md"></i> Médecin</a>
+                <a href="/patient" class="active"><i class="fas fa-user-injured"></i> Patient</a>
+                <a href="/chatbot"><i class="fas fa-robot"></i> Chatbot</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section de connexion (par défaut) -->
+        <div id="login-section" class="login-section">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Connexion Patient</h2>
+                    <p>Accédez à vos résultats et votre historique médical</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> Numéro de Patient</label>
+                        <input type="text" id="patient-id" placeholder="Ex: PAT-2024-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Code d'accès</label>
+                        <input type="password" id="patient-password" placeholder="Votre code d'accès" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p><a href="#" onclick="showDemo()">Mode démo (sans connexion)</a></p>
+                    <p class="help-text"><i class="fas fa-info-circle"></i> Contactez votre médecin pour obtenir vos identifiants</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section principale (après connexion) -->
+        <div id="patient-dashboard" class="patient-dashboard" style="display: none;">
+            <header class="dashboard-header">
+                <div>
+                    <h1><i class="fas fa-user-injured"></i> Mon Espace Patient</h1>
+                    <p id="patient-name">Bienvenue, Patient</p>
+                </div>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </header>
+
+            <!-- Onglets patient -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('prevention')">
+                    <i class="fas fa-shield-alt"></i> Prévention
+                </button>
+                <button class="tab-btn" onclick="switchTab('results')">
+                    <i class="fas fa-file-medical"></i> Mes Résultats
+                </button>
+                <button class="tab-btn" onclick="switchTab('history')">
+                    <i class="fas fa-history"></i> Historique
+                </button>
+                <button class="tab-btn" onclick="switchTab('education')">
+                    <i class="fas fa-book-medical"></i> Éducation
+                </button>
+                <button class="tab-btn" onclick="switchTab('messages')">
+                    <i class="fas fa-envelope"></i> Messages
+                </button>
+            </div>
+
+            <!-- Onglet Prévention (NOUVEAU) -->
+            <div id="tab-prevention" class="tab-content active">
+                <!-- Score de risque -->
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Mon Score de Risque</h2>
+                    <div class="risk-score-display">
+                        <div class="risk-score-circle" id="risk-score-circle">
+                            <div class="score-value" id="risk-score-value">--</div>
+                            <div class="score-label">Score de Risque</div>
+                        </div>
+                        <div class="risk-info">
+                            <div class="risk-level-badge" id="risk-level-badge">
+                                <span id="risk-level-text">--</span>
+                            </div>
+                            <p id="risk-comparison-text">Chargement...</p>
+                            <div class="risk-factors-summary" id="risk-factors-summary"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommandations prioritaires -->
+                <div class="card">
+                    <h2><i class="fas fa-lightbulb"></i> Mes Recommandations Prioritaires</h2>
+                    <div id="recommendations-list" class="recommendations-list">
+                        <p class="empty-state">Chargement des recommandations...</p>
+                    </div>
+                </div>
+
+                <!-- Facteurs modifiables -->
+                <div class="card">
+                    <h2><i class="fas fa-sliders-h"></i> Facteurs Modifiables</h2>
+                    <div class="factors-grid" id="modifiable-factors-grid">
+                        <p class="empty-state">Chargement des facteurs...</p>
+                    </div>
+                </div>
+
+                <!-- Plan d'action 30 jours -->
+                <div class="card">
+                    <h2><i class="fas fa-calendar-check"></i> Mon Plan d'Action (30 jours)</h2>
+                    <div id="action-plan-30d" class="action-plan">
+                        <p class="empty-state">Chargement du plan d'action...</p>
+                    </div>
+                </div>
+
+                <!-- Prochain dépistage -->
+                <div class="card">
+                    <h2><i class="fas fa-calendar-alt"></i> Prochain Dépistage</h2>
+                    <div id="next-screening" class="screening-info">
+                        <p class="empty-state">Chargement...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet Résultats -->
+            <div id="tab-results" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Derniers Résultats</h2>
+                    <div id="patient-results" class="results-display">
+                        <div class="result-card">
+                            <div class="result-header">
+                                <h3>Analyse du 15 Décembre 2024</h3>
+                                <span class="result-badge benign">
+                                    <i class="fas fa-check-circle"></i> Bénin
+                                </span>
+                            </div>
+                            <div class="result-details">
+                                <div class="detail-item">
+                                    <span class="label">Confiance:</span>
+                                    <span class="value">96.5%</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Modèle utilisé:</span>
+                                    <span class="value">Softmax Regression</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Recommandation:</span>
+                                    <span class="value">Suivi annuel recommandé</span>
+                                </div>
+                            </div>
+                            <div class="result-chart">
+                                <canvas id="result-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet Historique -->
+            <div id="tab-history" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-calendar-alt"></i> Historique des Analyses</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">15 Déc 2024</div>
+                            <div class="timeline-content">
+                                <h4>Analyse de routine</h4>
+                                <p>Résultat: Bénin | Confiance: 96.5%</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">15 Juin 2024</div>
+                            <div class="timeline-content">
+                                <h4>Analyse de routine</h4>
+                                <p>Résultat: Bénin | Confiance: 97.2%</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">15 Déc 2023</div>
+                            <div class="timeline-content">
+                                <h4>Analyse de routine</h4>
+                                <p>Résultat: Bénin | Confiance: 95.8%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet Éducation -->
+            <div id="tab-education" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-graduation-cap"></i> Éducation et Prévention</h2>
+                    <div class="education-grid">
+                        <div class="education-card">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <h3>Auto-examen</h3>
+                            <p>Apprenez à effectuer un auto-examen mensuel pour détecter précocement tout changement.</p>
+                            <a href="#" class="btn btn-link">En savoir plus →</a>
+                        </div>
+                        <div class="education-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Dépistage régulier</h3>
+                            <p>L'importance des examens réguliers pour un dépistage précoce.</p>
+                            <a href="#" class="btn btn-link">En savoir plus →</a>
+                        </div>
+                        <div class="education-card">
+                            <i class="fas fa-apple-alt"></i>
+                            <h3>Mode de vie sain</h3>
+                            <p>Les facteurs de mode de vie qui peuvent réduire votre risque.</p>
+                            <a href="#" class="btn btn-link">En savoir plus →</a>
+                        </div>
+                        <div class="education-card">
+                            <i class="fas fa-dna"></i>
+                            <h3>Facteurs génétiques</h3>
+                            <p>Comprendre le rôle de la génétique dans le cancer du sein.</p>
+                            <a href="#" class="btn btn-link">En savoir plus →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet Messages -->
+            <div id="tab-messages" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-comments"></i> Messagerie avec votre Médecin</h2>
+                    <div class="messages-container">
+                        <div class="message-list">
+                            <div class="message-item">
+                                <div class="message-header">
+                                    <strong>Dr. Martin</strong>
+                                    <span class="message-date">15 Déc 2024</span>
+                                </div>
+                                <div class="message-content">
+                                    Bonjour, vos résultats sont disponibles. Tout est normal, continuez le suivi annuel.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="message-compose">
+                            <textarea placeholder="Écrivez votre message..."></textarea>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Envoyer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/patient.js') }}"></script>
+</body>
+</html>
+
