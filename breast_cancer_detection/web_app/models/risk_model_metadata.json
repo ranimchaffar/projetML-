@@ -1,0 +1,26 @@
+{
+  "feature_columns": [
+    "smoking",
+    "alcohol_use",
+    "obesity",
+    "family_history",
+    "diet_red_meat",
+    "diet_salted_processed",
+    "fruit_veg_intake",
+    "physical_activity",
+    "air_pollution",
+    "occupational_hazards",
+    "h_pylori_infection",
+    "calcium_intake",
+    "overall_risk_score",
+    "bmi",
+    "lifestyle_score"
+  ],
+  "n_features": 15,
+  "model_type": "GradientBoostingClassifier",
+  "n_estimators": 100,
+  "learning_rate": 0.1,
+  "max_depth": 5,
+  "training_date": "2025-12-15 00:37:17",
+  "data_source": "../data/raw/cancer-risk-factors.csv"
+}

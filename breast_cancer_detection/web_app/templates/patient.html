@@ -25,44 +25,18 @@
     </nav>
 
     <div class="container">
-        <!-- Section de connexion (par défaut) -->
-        <div id="login-section" class="login-section">
-            <div class="login-card">
-                <div class="login-header">
-                    <i class="fas fa-user-circle"></i>
-                    <h2>Connexion Patient</h2>
-                    <p>Accédez à vos résultats et votre historique médical</p>
-                </div>
-                <form id="login-form" class="login-form">
-                    <div class="form-group">
-                        <label><i class="fas fa-id-card"></i> Numéro de Patient</label>
-                        <input type="text" id="patient-id" placeholder="Ex: PAT-2024-001" required>
-                    </div>
-                    <div class="form-group">
-                        <label><i class="fas fa-lock"></i> Code d'accès</label>
-                        <input type="password" id="patient-password" placeholder="Votre code d'accès" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block">
-                        <i class="fas fa-sign-in-alt"></i> Se connecter
-                    </button>
-                </form>
-                <div class="login-footer">
-                    <p><a href="#" onclick="showDemo()">Mode démo (sans connexion)</a></p>
-                    <p class="help-text"><i class="fas fa-info-circle"></i> Contactez votre médecin pour obtenir vos identifiants</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section principale (après connexion) -->
-        <div id="patient-dashboard" class="patient-dashboard" style="display: none;">
+        <!-- Supprimé la section de connexion, afficher directement le dashboard -->
+        <div id="patient-dashboard" class="patient-dashboard">
             <header class="dashboard-header">
                 <div>
                     <h1><i class="fas fa-user-injured"></i> Mon Espace Patient</h1>
-                    <p id="patient-name">Bienvenue, Patient</p>
+                    <p id="patient-name">Bienvenue dans votre espace de prévention</p>
                 </div>
-                <button class="btn btn-secondary" onclick="logout()">
-                    <i class="fas fa-sign-out-alt"></i> Déconnexion
-                </button>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="refreshPreventionData()">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
+                </div>
             </header>
 
             <!-- Onglets patient -->
@@ -79,60 +53,81 @@
                 <button class="tab-btn" onclick="switchTab('education')">
                     <i class="fas fa-book-medical"></i> Éducation
                 </button>
-                <button class="tab-btn" onclick="switchTab('messages')">
-                    <i class="fas fa-envelope"></i> Messages
-                </button>
             </div>
 
-            <!-- Onglet Prévention (NOUVEAU) -->
+            <!-- Onglet Prévention -->
             <div id="tab-prevention" class="tab-content active">
-                <!-- Score de risque -->
-                <div class="card">
-                    <h2><i class="fas fa-chart-pie"></i> Mon Score de Risque</h2>
-                    <div class="risk-score-display">
-                        <div class="risk-score-circle" id="risk-score-circle">
-                            <div class="score-value" id="risk-score-value">--</div>
-                            <div class="score-label">Score de Risque</div>
-                        </div>
-                        <div class="risk-info">
-                            <div class="risk-level-badge" id="risk-level-badge">
-                                <span id="risk-level-text">--</span>
+                <!-- FORMULAIRE D'ÉVALUATION -->
+                <div class="card prevention-form-card">
+                    <h2><i class="fas fa-clipboard-check"></i> Évaluez Votre Risque</h2>
+                    <p class="form-subtitle">Remplissez ce formulaire pour une évaluation personnalisée</p>
+                    
+                    <div class="form-grid" id="prevention-form-grid">
+                        <!-- Formulaire généré dynamiquement par JavaScript -->
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="clearPreventionForm()">
+                            <i class="fas fa-redo"></i> Effacer
+                        </button>
+                        <button class="btn btn-primary" onclick="calculateRiskScore()">
+                            <i class="fas fa-calculator"></i> Calculer mon risque
+                        </button>
+                    </div>
+                    
+                    <div id="form-status" class="form-status"></div>
+                </div>
+
+                <!-- RÉSULTATS DE L'ÉVALUATION (s'affiche après calcul) -->
+                <div id="risk-results" class="risk-results-section" style="display: none;">
+                    <!-- Score de risque -->
+                    <div class="card">
+                        <h2><i class="fas fa-chart-pie"></i> Mon Score de Risque</h2>
+                        <div class="risk-score-display">
+                            <div class="risk-score-circle" id="risk-score-circle">
+                                <div class="score-value" id="risk-score-value">--</div>
+                                <div class="score-label">Score (0-100)</div>
                             </div>
-                            <p id="risk-comparison-text">Chargement...</p>
-                            <div class="risk-factors-summary" id="risk-factors-summary"></div>
+                            <div class="risk-info">
+                                <div class="risk-level-badge" id="risk-level-badge">
+                                    <span id="risk-level-text">--</span>
+                                </div>
+                                <p id="risk-comparison-text" class="risk-comparison">Chargement...</p>
+                                <div class="risk-factors-summary" id="risk-factors-summary"></div>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Recommandations prioritaires -->
-                <div class="card">
-                    <h2><i class="fas fa-lightbulb"></i> Mes Recommandations Prioritaires</h2>
-                    <div id="recommendations-list" class="recommendations-list">
-                        <p class="empty-state">Chargement des recommandations...</p>
+                    <!-- Recommandations prioritaires -->
+                    <div class="card">
+                        <h2><i class="fas fa-lightbulb"></i> Mes Recommandations Prioritaires</h2>
+                        <div id="recommendations-list" class="recommendations-list">
+                            <p class="empty-state">Vos recommandations apparaîtront ici</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Facteurs modifiables -->
-                <div class="card">
-                    <h2><i class="fas fa-sliders-h"></i> Facteurs Modifiables</h2>
-                    <div class="factors-grid" id="modifiable-factors-grid">
-                        <p class="empty-state">Chargement des facteurs...</p>
+                    <!-- Facteurs modifiables -->
+                    <div class="card">
+                        <h2><i class="fas fa-sliders-h"></i> Facteurs Modifiables</h2>
+                        <div class="factors-grid" id="modifiable-factors-grid">
+                            <p class="empty-state">Analyse des facteurs en cours...</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Plan d'action 30 jours -->
-                <div class="card">
-                    <h2><i class="fas fa-calendar-check"></i> Mon Plan d'Action (30 jours)</h2>
-                    <div id="action-plan-30d" class="action-plan">
-                        <p class="empty-state">Chargement du plan d'action...</p>
+                    <!-- Plan d'action 30 jours -->
+                    <div class="card">
+                        <h2><i class="fas fa-calendar-check"></i> Mon Plan d'Action (30 jours)</h2>
+                        <div id="action-plan-30d" class="action-plan">
+                            <p class="empty-state">Plan d'action personnalisé en préparation...</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Prochain dépistage -->
-                <div class="card">
-                    <h2><i class="fas fa-calendar-alt"></i> Prochain Dépistage</h2>
-                    <div id="next-screening" class="screening-info">
-                        <p class="empty-state">Chargement...</p>
+                    <!-- Prochain dépistage -->
+                    <div class="card">
+                        <h2><i class="fas fa-calendar-alt"></i> Prochain Dépistage</h2>
+                        <div id="next-screening" class="screening-info">
+                            <p class="empty-state">Recommandation en fonction de votre profil...</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -142,31 +137,7 @@
                 <div class="card">
                     <h2><i class="fas fa-chart-pie"></i> Derniers Résultats</h2>
                     <div id="patient-results" class="results-display">
-                        <div class="result-card">
-                            <div class="result-header">
-                                <h3>Analyse du 15 Décembre 2024</h3>
-                                <span class="result-badge benign">
-                                    <i class="fas fa-check-circle"></i> Bénin
-                                </span>
-                            </div>
-                            <div class="result-details">
-                                <div class="detail-item">
-                                    <span class="label">Confiance:</span>
-                                    <span class="value">96.5%</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="label">Modèle utilisé:</span>
-                                    <span class="value">Softmax Regression</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="label">Recommandation:</span>
-                                    <span class="value">Suivi annuel recommandé</span>
-                                </div>
-                            </div>
-                            <div class="result-chart">
-                                <canvas id="result-chart"></canvas>
-                            </div>
-                        </div>
+                        <!-- Contenu dynamique -->
                     </div>
                 </div>
             </div>
@@ -175,28 +146,8 @@
             <div id="tab-history" class="tab-content">
                 <div class="card">
                     <h2><i class="fas fa-calendar-alt"></i> Historique des Analyses</h2>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-date">15 Déc 2024</div>
-                            <div class="timeline-content">
-                                <h4>Analyse de routine</h4>
-                                <p>Résultat: Bénin | Confiance: 96.5%</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-date">15 Juin 2024</div>
-                            <div class="timeline-content">
-                                <h4>Analyse de routine</h4>
-                                <p>Résultat: Bénin | Confiance: 97.2%</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-date">15 Déc 2023</div>
-                            <div class="timeline-content">
-                                <h4>Analyse de routine</h4>
-                                <p>Résultat: Bénin | Confiance: 95.8%</p>
-                            </div>
-                        </div>
+                    <div class="timeline" id="history-timeline">
+                        <!-- Contenu dynamique -->
                     </div>
                 </div>
             </div>
@@ -233,32 +184,14 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Onglet Messages -->
-            <div id="tab-messages" class="tab-content">
-                <div class="card">
-                    <h2><i class="fas fa-comments"></i> Messagerie avec votre Médecin</h2>
-                    <div class="messages-container">
-                        <div class="message-list">
-                            <div class="message-item">
-                                <div class="message-header">
-                                    <strong>Dr. Martin</strong>
-                                    <span class="message-date">15 Déc 2024</span>
-                                </div>
-                                <div class="message-content">
-                                    Bonjour, vos résultats sont disponibles. Tout est normal, continuez le suivi annuel.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="message-compose">
-                            <textarea placeholder="Écrivez votre message..."></textarea>
-                            <button class="btn btn-primary">
-                                <i class="fas fa-paper-plane"></i> Envoyer
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Overlay de chargement -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin fa-3x"></i>
+            <p id="loading-message">Chargement...</p>
         </div>
     </div>
 
@@ -266,4 +199,3 @@
     <script src="{{ url_for('static', filename='js/patient.js') }}"></script>
 </body>
 </html>
-

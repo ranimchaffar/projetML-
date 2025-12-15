@@ -322,3 +322,261 @@ class RiskAssessment:
 # Instance globale
 risk_assessor = RiskAssessment()
 
+# ============================================================================
+# MODULE DE PRÉVENTION - FACTEURS DE RISQUE
+# ============================================================================
+
+class RiskPreventionPredictor:
+    def __init__(self, model_path='models/risk_gradient_boosting.pkl'):
+        self.model_path = model_path
+        self.model = None
+        self.scaler = None
+        self.label_encoders = None
+        self.feature_columns = None
+        self.load_model()
+    
+    def load_model(self):
+        """Charge le modèle ML"""
+        try:
+            import pickle
+            import os
+            
+            if not os.path.exists(self.model_path):
+                print(f"⚠️  Modèle non trouvé: {self.model_path}")
+                print("   Utilisation du mode estimation basique")
+                return False
+            
+            with open(self.model_path, 'rb') as f:
+                model_data = pickle.load(f)
+            
+            self.model = model_data['model']
+            self.scaler = model_data['scaler']
+            self.label_encoders = model_data.get('label_encoders', {})
+            self.feature_columns = model_data.get('feature_columns', [])
+            
+            print(f"✅ Modèle prévention chargé: {len(self.feature_columns)} features")
+            return True
+            
+        except Exception as e:
+            print(f"❌ Erreur chargement modèle prévention: {e}")
+            return False
+    
+    def calculate_prevention_score(self, form_data):
+        """
+        Calcule le score de prévention
+        form_data: dict avec age, bmi, family_history, etc.
+        """
+        try:
+            # Si modèle ML disponible, l'utiliser
+            if self.model is not None:
+                return self._predict_with_model(form_data)
+            else:
+                # Mode estimation basique
+                return self._estimate_basic_score(form_data)
+                
+        except Exception as e:
+            print(f"Erreur calcul score: {e}")
+            return self._estimate_basic_score(form_data)
+    
+    def _predict_with_model(self, form_data):
+        """Prédiction avec modèle ML"""
+        import pandas as pd
+        import numpy as np
+        
+        # Préparer les features
+        features = {}
+        
+        # Mapper les données du formulaire aux features du modèle
+        mapping = {
+            'age': 'age',
+            'bmi': 'bmi',
+            'family_history': 'family_history',
+            'alcohol': 'alcohol_use',
+            'physical_activity': 'physical_activity',
+            'smoking': 'smoking',
+            'hormone_therapy': 'hormone_therapy',
+            'breast_density': 'breast_density'
+        }
+        
+        for form_key, model_key in mapping.items():
+            if form_key in form_data:
+                features[model_key] = form_data[form_key]
+        
+        # Remplir les features manquantes
+        for feat in self.feature_columns:
+            if feat not in features:
+                features[feat] = 0  # Valeur par défaut
+        
+        # Créer DataFrame
+        df = pd.DataFrame([features])
+        
+        # Réorganiser colonnes
+        missing_cols = set(self.feature_columns) - set(df.columns)
+        for col in missing_cols:
+            df[col] = 0
+        
+        df = df[self.feature_columns]
+        
+        # Encodage
+        for col, encoder in self.label_encoders.items():
+            if col in df.columns:
+                # Gérer nouvelles valeurs
+                df[col] = df[col].apply(
+                    lambda x: x if str(x) in encoder.classes_ else encoder.classes_[0]
+                )
+                df[col] = encoder.transform(df[col].astype(str))
+        
+        # Normalisation
+        X = self.scaler.transform(df)
+        
+        # Prédiction
+        prediction = self.model.predict(X)[0]
+        probabilities = self.model.predict_proba(X)[0]
+        
+        # Décodage
+        if 'risk_level' in self.label_encoders:
+            le = self.label_encoders['risk_level']
+            prediction = le.inverse_transform([prediction])[0]
+        
+        # Score 0-100
+        risk_score = float(np.max(probabilities)) * 100
+        
+        return self._format_result(form_data, risk_score, str(prediction))
+    
+    def _estimate_basic_score(self, form_data):
+        """Estimation basique sans modèle ML"""
+        score = 50  # Base
+        
+        # Facteurs de risque
+        age = int(form_data.get('age', 40))
+        if age > 60: score += 25
+        elif age > 50: score += 15
+        elif age > 40: score += 5
+        
+        bmi = float(form_data.get('bmi', 25))
+        if bmi > 35: score += 20
+        elif bmi > 30: score += 15
+        elif bmi > 25: score += 5
+        
+        family = form_data.get('family_history', 'none')
+        if family == 'multiple': score += 25
+        elif family == 'first': score += 20
+        elif family == 'second': score += 10
+        
+        alcohol = form_data.get('alcohol', 'never')
+        if alcohol == 'daily': score += 15
+        elif alcohol == 'weekly': score += 10
+        elif alcohol == 'occasional': score += 5
+        
+        activity = form_data.get('physical_activity', 'moderate')
+        if activity == 'sedentary': score += 15
+        elif activity == 'light': score += 5
+        
+        smoking = form_data.get('smoking', 'never')
+        if smoking == 'current': score += 20
+        elif smoking == 'former': score += 10
+        
+        # Limiter score
+        score = max(0, min(100, score))
+        
+        # Niveau de risque
+        if score < 30: risk_level = 'Faible'
+        elif score < 50: risk_level = 'Modéré'
+        elif score < 70: risk_level = 'Élevé'
+        else: risk_level = 'Très élevé'
+        
+        return self._format_result(form_data, score, risk_level)
+    
+    def _format_result(self, form_data, score, risk_level):
+        """Formate le résultat"""
+        # Facteurs principaux
+        top_factors = []
+        
+        age = int(form_data.get('age', 40))
+        if age > 50:
+            top_factors.append({
+                'name': f'Âge ({age} ans)',
+                'impact': 'Élevé' if age > 60 else 'Moyen',
+                'modifiable': False
+            })
+        
+        bmi = float(form_data.get('bmi', 25))
+        if bmi > 25:
+            top_factors.append({
+                'name': f'IMC ({bmi})',
+                'impact': 'Élevé' if bmi > 30 else 'Moyen',
+                'modifiable': True
+            })
+        
+        family = form_data.get('family_history', 'none')
+        if family != 'none':
+            top_factors.append({
+                'name': 'Antécédents familiaux',
+                'impact': 'Élevé' if family in ['first', 'multiple'] else 'Moyen',
+                'modifiable': False
+            })
+        
+        # Recommandations
+        recommendations = []
+        
+        if risk_level in ['Élevé', 'Très élevé']:
+            recommendations.append({
+                'priority': 'Haute',
+                'title': 'Consultation spécialisée',
+                'description': 'Prendre rendez-vous avec un oncologue',
+                'action': 'Prendre RDV',
+                'timeline': '1 mois'
+            })
+        
+        if bmi > 25:
+            recommendations.append({
+                'priority': 'Moyenne',
+                'title': 'Gestion du poids',
+                'description': f'Objectif: IMC < 25 (actuel: {bmi})',
+                'action': 'Suivi nutrition',
+                'timeline': '3 mois'
+            })
+        
+        if form_data.get('physical_activity') in ['sedentary', 'light']:
+            recommendations.append({
+                'priority': 'Moyenne',
+                'title': 'Activité physique',
+                'description': '150 min/semaine d\'exercice modéré',
+                'action': 'Programmer séances',
+                'timeline': '2 semaines'
+            })
+        
+        if age >= 50 or risk_level in ['Élevé', 'Très élevé']:
+            freq = 'annuel' if risk_level in ['Élevé', 'Très élevé'] else 'tous les 2 ans'
+            recommendations.append({
+                'priority': 'Haute' if age >= 50 else 'Moyenne',
+                'title': 'Mammographie',
+                'description': f'Dépistage {freq} recommandé',
+                'action': 'Programmer examen',
+                'timeline': '3 mois'
+            })
+        
+        # Plan d'action 30 jours
+        action_plan = [
+            {'day': 1, 'task': 'Commencer journal alimentaire', 'completed': False},
+            {'day': 3, 'task': 'Marcher 30 minutes', 'completed': False},
+            {'day': 7, 'task': 'Réduire sucre et graisses', 'completed': False},
+            {'day': 14, 'task': 'Faire séance sport', 'completed': False},
+            {'day': 21, 'task': 'Mesurer IMC', 'completed': False},
+            {'day': 30, 'task': 'Réévaluer objectifs', 'completed': False}
+        ]
+        
+        # Prochain dépistage
+        from datetime import datetime, timedelta
+        next_screening = datetime.now() + timedelta(days=180 if age < 50 else 90)
+        
+        return {
+            'success': True,
+            'risk_score': round(score, 1),
+            'risk_level': risk_level,
+            'top_factors': top_factors[:3],
+            'recommendations': recommendations,
+            'action_plan': action_plan,
+            'next_screening': next_screening.strftime('%d/%m/%Y'),
+            'model_used': 'GradientBoosting' if self.model else 'BasicEstimation'
+        }
